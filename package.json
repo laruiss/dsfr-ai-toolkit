@@ -4,6 +4,7 @@
   "description": "Instructions, agents et skills pour développer avec le Système de Design de l’État (DSFR) et VueDsfr dans le chat de VS Code",
   "version": "0.1.0",
   "publisher": "stormier",
+  "icon": "images/icon.png",
   "license": "MIT",
   "repository": {
     "type": "git",
