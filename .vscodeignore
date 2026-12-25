@@ -5,3 +5,5 @@ node_modules/**
 .gitignore
 package-lock.json
 *.vsix
+release-please-config.json
+.release-please-manifest.json

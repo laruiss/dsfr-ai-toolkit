@@ -54,7 +54,13 @@ Ne modifiez pas les dossiers `references` à la main : ils sont écrasés par la
 
 1. Changez les versions de `@gouvfr/dsfr` et `@gouvminint/vue-dsfr` dans `package.json`, en gardant un DSFR accepté par VueDsfr.
 2. Lancez `npm install`, `npm run generate`, puis `npm run validate`.
-3. Relisez les différences, mettez à jour ce fichier et `CHANGELOG.md`.
+3. Relisez les différences et mettez à jour les versions citées dans ce fichier et dans `NOTICE.md`.
+
+### Publier
+
+Les commits suivent les [Commits conventionnels](https://www.conventionalcommits.org/fr/v1.0.0/). À chaque `feat` ou `fix` poussé sur `main`, release-please ouvre ou met à jour une PR de version, avec le numéro et le journal des modifications. Fusionner cette PR crée la release GitHub et publie l’extension sur le Marketplace.
+
+Ne changez pas `version` dans `package.json` à la main. Si la publication échoue, relancez le job `publish` en échec.
 
 ## Licence
 
