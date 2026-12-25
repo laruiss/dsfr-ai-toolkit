@@ -1,0 +1,149 @@
+> Source : VueDsfr 9.4.1, licence MIT (extrait nettoyé).
+
+# Liste déroulante - `DsfrSelect`
+
+## 🌟 Introduction
+
+Le `DsfrSelect` est un composant Vue permettant à un utilisateur de choisir un élément dans une liste donnée.
+
+La liste déroulante fournit une liste d’option parmi lesquelles l’utilisateur peut choisir. Seule la partie visible du composant est stylisé : la liste d’options déroulées conserve le style du navigateur.
+
+🏅 La documentation sur **liste déroulante** sur le [DSFR](https://www.systeme-de-design.gouv.fr/composants-et-modeles/composants/liste-deroulante)
+
+La story sur le select sur le storybook de [VueDsfr](https://storybook.vue-ds.fr/?path=/docs/composants-dsfrselect--docs)
+
+## 🛠️ Props
+
+| Nom                      | Type                                                                                        | Défaut                      | Obligatoire | Description                                                      |
+|--------------------------|---------------------------------------------------------------------------------------------|-----------------------------|:-----------:|------------------------------------------------------------------|
+| `modelValue`             | `string \| number`                                                                          |                             |             | Valeur associée à l'option sélectionnée.                         |
+| `required`               | `boolean`                                                                                   |                             |             | Indique si le select est obligatoire.                            |
+| `disabled`               | `boolean`                                                                                   |                             |             | Indique si le select est désactivé.                              |
+| `options`                | `(string \| undefined \| { value: string \| undefined, text: string disabled?: boolean})[]` | `[]`                        |             | Options à sélectionner                                           |
+| `optionGroups`           | ` ({ label: string, options: (DsfrSelectOption \| { value: DsfrSelectOption, text: string, disabled?: boolean })[], disabled?: boolean })[] `| `[]` |   | Groupes d'options |
+| `label`                  | `string`                                                                                    | `''`                        |             | Texte du label associé au select.                                |
+| `hideLabel`              | `boolean`                                                                                   | `false`                        |             | Masque le Label (reste visible pour les lecteurs d'écran)                                |
+| `name`                   | `string`                                                                                    |                             |             | Nom du champ.                                                    |
+| `description` obsolète | `string`                                                                                    |                             |             | Obsolète, utiliser hint plutôt.                                |
+| `hint`                   | `string`                                                                                    |                             |             | Texte d'indice pour guider.                                      |
+| `successMessage`         | `string`                                                                                    | `''`                        |             | Message de validation à afficher en dessous du select.           |
+| `errorMessage`           | `string`                                                                                    | `''`                        |             | Message d’erreur à afficher en dessous du select. Il est relié au select via `aria-describedby` et active `aria-invalid`. |
+| `defaultUnselectedText`  | `string`                                                                                    | `'Sélectionner une option'` |             | Si `true`, l'infobulle s'affiche au survol.                      |
+| `selectId`               | `string`                                                                                    | `useRandomId('select')`     |             | Identifiant unique pour le select. Utilisé pour l'accessibilité. |
+| `descriptionId`          | `string`                                                                                    |                             |             | Identifiant d’un élément externe décrivant le select, ajouté à son `aria-describedby` (en plus des messages d’erreur et de validation, reliés automatiquement). |
+
+## 📡Évenements
+
+`DsfrSelect` émet l'événement suivant :
+
+| Nom                   | type                 | Description                                  |
+|-----------------------|----------------------| ---------------------------------------------|
+| `update:modelValue`   | *`string \| number`* | Est émis lorsque la valeur du select change. |
+
+## 🧩 Slots
+
+- Aucun slot n'est disponible dans ce ce composant.
+
+## 📝 Exemples
+
+DsfrSelectDemo.vue :
+
+```vue
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+import { DsfrSelect } from '@gouvminint/vue-dsfr'
+
+const selectedOption1 = ref(0)
+const selectedOption2 = ref(null)
+const selectedOption3 = ref('')
+const selectedOption4 = ref('')
+</script>
+
+<template>
+  <div
+    class="flex flex-col"
+  >
+    <DsfrSelect
+      v-model.number="selectedOption1"
+      label="Label du select"
+      :options="[1, 2, 3, 4, 5]"
+    />
+    Select 1 : {{ selectedOption1 }} ({{ typeof selectedOption1 }})
+    <DsfrSelect
+      v-model="selectedOption2"
+      label="Label du select 1"
+      description="Description du select"
+      :options="['Value 1', 'Value 2', 'Value 3', 'Value 4', 'Value 5']"
+    />
+    Select 2 : {{ selectedOption2 }} ({{ typeof selectedOption2 }})
+    <DsfrSelect
+      v-model="selectedOption3"
+      label="Label du select 3"
+      border-bottom
+      required
+      disabled
+      :options="[
+        { value: 'Value 1', text: 'Text 1' },
+        { value: 'Value 2', text: 'Text 2' },
+        { value: 'Value 3', text: 'Text 3' },
+        { value: 'Value 4', text: 'Text 4' },
+        { value: 'Value 5', text: 'Text 5' },
+      ]"
+    />
+    Select 3 : {{ selectedOption3 }} ({{ typeof selectedOption3 }})
+    <DsfrSelect
+      v-model="selectedOption4"
+      label="Select 4 avec groupes d'options (optgroup) dont 1 est désactivé"
+      border-bottom
+      required
+      :option-groups="[
+        {
+          label: 'groupe 1',
+          options: [
+            { value: 'Value 1', text: 'Text 1' },
+            { value: 'Value 2', text: 'Text 2' },
+          ],
+        },
+        {
+          label: 'groupe 2',
+          disabled: true,
+          options: [
+            { value: 'Value 3', text: 'Text 3' },
+            { value: 'Value 4', text: 'Text 4' },
+            { value: 'Value 5', text: 'Text 5' },
+          ],
+        },
+      ]"
+    />
+    Select 4 : {{ selectedOption4 }} ({{ typeof selectedOption4 }})
+  </div>
+</template>
+```
+
+## ⚙️ Code source du composant
+
+DsfrSelect.types.ts :
+
+```ts
+export type DsfrSelectOption = string | number | null | undefined
+export type DsfrSelectProps = {
+  required?: boolean
+  disabled?: boolean
+  selectId?: string
+  name?: string
+  description?: string
+  hint?: string
+  modelValue?: DsfrSelectOption
+  label?: string
+  hideLabel?: boolean
+  options?: (DsfrSelectOption | { value: DsfrSelectOption, text: string, disabled?: boolean })[]
+  successMessage?: string
+  errorMessage?: string
+  defaultUnselectedText?: string
+  optionGroups?: ({ label: string, options: (DsfrSelectOption | { value: DsfrSelectOption, text: string, disabled?: boolean })[], disabled?: boolean })[]
+  isValid?: boolean
+  isInvalid?: boolean
+  descriptionId?: string
+}
+```

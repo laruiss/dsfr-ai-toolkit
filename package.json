@@ -1,0 +1,51 @@
+{
+  "name": "dsfr-ai-toolkit",
+  "displayName": "DSFR & VueDsfr – Boîte à outils IA",
+  "description": "Instructions, agents et skills pour développer avec le Système de Design de l’État (DSFR) et VueDsfr dans le chat de VS Code",
+  "version": "0.1.0",
+  "publisher": "stormier",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/laruiss/dsfr-ai-toolkit.git"
+  },
+  "homepage": "https://github.com/laruiss/dsfr-ai-toolkit#readme",
+  "bugs": {
+    "url": "https://github.com/laruiss/dsfr-ai-toolkit/issues"
+  },
+  "type": "module",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": ["AI", "Chat", "Other"],
+  "keywords": ["DSFR", "VueDsfr", "Vue", "accessibilité", "RGAA", "agent", "skills"],
+  "contributes": {
+    "chatInstructions": [
+      { "path": "./instructions/dsfr.instructions.md" },
+      { "path": "./instructions/vue-dsfr.instructions.md" }
+    ],
+    "chatAgents": [
+      { "path": "./agents/dsfr-developpeur.agent.md" },
+      { "path": "./agents/dsfr-auditeur.agent.md" }
+    ],
+    "chatSkills": [
+      { "path": "./skills/dsfr-composants/SKILL.md" },
+      { "path": "./skills/dsfr-fondamentaux/SKILL.md" },
+      { "path": "./skills/dsfr-formulaires-pages/SKILL.md" },
+      { "path": "./skills/dsfr-audit/SKILL.md" },
+      { "path": "./skills/vue-dsfr-composants/SKILL.md" },
+      { "path": "./skills/vue-dsfr-projet/SKILL.md" }
+    ]
+  },
+  "scripts": {
+    "generate": "node scripts/generate-references.mjs",
+    "validate": "node scripts/validate.mjs",
+    "package": "npm run validate && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@gouvfr/dsfr": "1.14.4",
+    "@gouvminint/vue-dsfr": "9.4.1",
+    "@vscode/vsce": "^4.1.1",
+    "yaml": "^2.8.0"
+  }
+}

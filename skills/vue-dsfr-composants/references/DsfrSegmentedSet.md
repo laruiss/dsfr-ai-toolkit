@@ -1,0 +1,153 @@
+> Source : VueDsfr 9.4.1, licence MIT (extrait nettoyé).
+
+# Contrôle segmenté - `DsfrSegmentedSet`
+
+Le composant `DsfrSegmentedSet` regroupe plusieurs composants `DsfrSegmented` pour former un contrôle segmenté : un ensemble d’options mutuellement exclusives dont la valeur sélectionnée est liée par `v-model`.
+
+Le composant « contrôle segmenté » incite l'utilisateur à choisir entre plusieurs options d'affichage disponibles (vues), mutuellement exclusives avec une valeur sélectionnée par défaut (Il faut toujours ramener un peu de sérieux dans l’affaire...).
+
+🏅 La documentation sur les boutons segmentés sur le [DSFR sera ici](https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/controle-segmente) (n’existe pas non plus à l’heure où cette documentation est écrite, on est trop en avance, nous !).
+
+La story sur l’alerte sur le storybook de [VueDsfr est ici](https://vue-ds.fr/?path=/docs/composants-dsfrsegmentedset--docs) (oui parce que nous on fait rien à moitié, nous 😏, merci [Vincent Lainé](https://github.com/vincentlaine/) !).
+
+## 🛠️ Props
+
+| Nom         | Type                                  | Défaut         | Obligatoire | Description                                                    |
+|-------------|---------------------------------------|----------------|-------------|-------------------------------------------------               |
+| `titleId`   | `string`                              | ID aléatoire   |             | Identifiant unique pour le titre du groupe.                    |
+| `disabled`  | `boolean`                             | `false`        |             | Si `true`, désactive tous les boutons radio du groupe.         |
+| `small`     | `boolean`                             | `false`        |             | Si `true`, Utilise la version réduite des contrôles segmentés. |
+| `inline`    | `boolean`                             | `false`        |             | Si `true`, la légende sera alignée avec les boutons, sinon, ils seront chacun sur une ligne (`false`, défaut).                       |
+| `name`      | `string`                              | `'no-name'`    |             | Nom par défaut pour le groupe de boutons radio.                |
+| `hint`      | `string`                              | `undefined`    |             | Texte d'indice affiché sous la légende (facultatif).           |
+| `legend`    | `string`                              | `''`           |             | Texte de la légende pour le groupe de boutons radio.           |
+| `modelValue`| `string \| number`                    |                | ✅          | La valeur actuellement sélectionnée.                           |
+| `options`   | `DsfrSegmentedProps[]`                | `[]`           |             | Tableau d’objets : chaque objet contient les props à passer à [`DsfrSegmented`](./DsfrSegmented.md).                    |
+
+### Notes
+
+- `titleId`: Généré automatiquement si non spécifié.
+- `options`: Chaque élément représente un bouton radio avec ses props spécifiques.
+
+## 📡 Événements
+
+| Nom                | Valeur               | Description                                  |
+|--------------------|----------------------|----------------------------------------------|
+| `update:modelValue` | `string \| number`   | Émis lorsqu'une nouvelle valeur est sélectionnée dans le groupe. |
+
+## 🧩 Slots
+
+1. **slot par défaut**: Permet de personnaliser les boutons radio individuellement.
+2. **Slot `legend`**: Permet de personnaliser la légende avec du contenu riche.
+
+## 📝 Exemple
+
+```vue
+<DsfrSegmentedSet
+  legend="Votre Choix"
+  :options="[
+    {
+      label: 'Croissant',
+      value: 'croissant',
+    },
+    {
+      label: 'Pain au chocolat (noooon ! Cho-co-la-tine ! C’est pas compliqué, pourtant !)',
+      value: 'chocolatine',
+      disabled: true,
+    }
+  ]"
+  v-model="selectedOption"
+/>
+```
+
+Assurez-vous d'importer `DsfrSegmentedSet` ainsi que `DsfrSegmented` dans votre projet. Puis, utilisez-le dans votre template en fournissant les props et les options nécessaires.
+
+Code de la démo :
+
+```vue
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+import { DsfrSegmented } from '@gouvminint/vue-dsfr'
+import { DsfrSegmentedSet } from '@gouvminint/vue-dsfr'
+
+const region = ref<string | number>('')
+const viennoiserie = ref<string | number>('')
+
+const options = [
+  { label: 'Sud-ouest', value: 'Chocolatine' },
+  { label: 'Ailleurs', value: 'Pain au chocolat' },
+]
+</script>
+
+<template>
+  <div class="fr-container">
+    <div>
+      <DsfrSegmentedSet
+        name="region"
+        label="Région"
+        :options="options"
+        @update:model-value="region = $event"
+      />
+    </div>
+
+    <div
+      v-if="region"
+      class="fr-mt-4w"
+    >
+      <DsfrSegmentedSet
+        name="viennoiserie"
+        label="Viennoiserie"
+      >
+        <DsfrSegmented
+          icon="fr-icon-moon-line"
+          label="Croissant"
+          value="croissant"
+          :model-value="viennoiserie"
+          @update:model-value="viennoiserie = $event"
+        />
+        <DsfrSegmented
+          :label="region.toString()"
+          value="chocolatine"
+          :icon="{ name: 'gi-chocolate-bar' }"
+          :model-value="viennoiserie"
+          @update:model-value="viennoiserie = $event"
+        />
+      </DsfrSegmentedSet>
+      <p>
+        Vrai nom : {{ viennoiserie }}
+      </p>
+    </div>
+  </div>
+</template>
+```
+
+## ⚙️ Code source du composant
+
+DsfrSegmented.types.ts :
+
+```ts
+import type { VIcon } from '@gouvminint/vue-dsfr'
+
+export type DsfrSegmentedProps = {
+  id?: string
+  name?: string
+  modelValue?: string | number
+  value: string | number
+  label: string
+  disabled?: boolean
+  icon?: string | InstanceType<typeof VIcon>['$props']
+}
+
+export type DsfrSegmentedSetProps = {
+  titleId?: string
+  disabled?: boolean
+  small?: boolean
+  inline?: boolean
+  name?: string
+  hint?: string
+  legend?: string
+  modelValue: string | number
+  options?: DsfrSegmentedProps[]
+}
+```
