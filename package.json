@@ -2,7 +2,7 @@
   "name": "dsfr-ai-toolkit",
   "displayName": "DSFR & VueDsfr – Boîte à outils IA",
   "description": "Instructions, agents et skills pour développer avec le Système de Design de l’État (DSFR) et VueDsfr dans le chat de VS Code",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "stormier",
   "icon": "images/icon.png",
   "license": "MIT",
