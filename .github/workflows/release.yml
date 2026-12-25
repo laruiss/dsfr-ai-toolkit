@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # Dans ce même workflow, car une release créée avec GITHUB_TOKEN n’en déclenche pas d’autre.
+  publish:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Joindre le .vsix à la release
+      id-token: write # Trusted Publishing du Marketplace
+    env:
+      TAG: ${{ needs.release-please.outputs.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run package -- --out extension.vsix
+      - name: Joindre le .vsix à la release
+        run: gh release upload "$TAG" "extension.vsix#dsfr-ai-toolkit-$TAG.vsix" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publier sur le Marketplace
+        run: npx vsce publish --oidc --packagePath extension.vsix
