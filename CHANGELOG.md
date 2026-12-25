@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/laruiss/dsfr-ai-toolkit/compare/v0.1.0...v0.2.0) (2026-12-25)
+
+
+### Nouveautés
+
+* 🎨 ajoute l’icône de l’extension ([aeb8cc6](https://github.com/laruiss/dsfr-ai-toolkit/commit/aeb8cc6e9dad921f3029fde0f7de0e5a46e06e83))
+
 ## 0.1.0 (2026-12-25)
 
 
