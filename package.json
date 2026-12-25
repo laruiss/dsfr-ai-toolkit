@@ -17,24 +17,56 @@
   "engines": {
     "vscode": "^1.109.0"
   },
-  "categories": ["AI", "Chat", "Other"],
-  "keywords": ["DSFR", "VueDsfr", "Vue", "accessibilité", "RGAA", "agent", "skills"],
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "keywords": [
+    "DSFR",
+    "VueDsfr",
+    "Vue",
+    "accessibilité",
+    "RGAA",
+    "agent",
+    "skills"
+  ],
   "contributes": {
     "chatInstructions": [
-      { "path": "./instructions/dsfr.instructions.md" },
-      { "path": "./instructions/vue-dsfr.instructions.md" }
+      {
+        "path": "./instructions/dsfr.instructions.md"
+      },
+      {
+        "path": "./instructions/vue-dsfr.instructions.md"
+      }
     ],
     "chatAgents": [
-      { "path": "./agents/dsfr-developpeur.agent.md" },
-      { "path": "./agents/dsfr-auditeur.agent.md" }
+      {
+        "path": "./agents/dsfr-developpeur.agent.md"
+      },
+      {
+        "path": "./agents/dsfr-auditeur.agent.md"
+      }
     ],
     "chatSkills": [
-      { "path": "./skills/dsfr-composants/SKILL.md" },
-      { "path": "./skills/dsfr-fondamentaux/SKILL.md" },
-      { "path": "./skills/dsfr-formulaires-pages/SKILL.md" },
-      { "path": "./skills/dsfr-audit/SKILL.md" },
-      { "path": "./skills/vue-dsfr-composants/SKILL.md" },
-      { "path": "./skills/vue-dsfr-projet/SKILL.md" }
+      {
+        "path": "./skills/dsfr-composants/SKILL.md"
+      },
+      {
+        "path": "./skills/dsfr-fondamentaux/SKILL.md"
+      },
+      {
+        "path": "./skills/dsfr-formulaires-pages/SKILL.md"
+      },
+      {
+        "path": "./skills/dsfr-audit/SKILL.md"
+      },
+      {
+        "path": "./skills/vue-dsfr-composants/SKILL.md"
+      },
+      {
+        "path": "./skills/vue-dsfr-projet/SKILL.md"
+      }
     ]
   },
   "scripts": {
