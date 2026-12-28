@@ -21,6 +21,7 @@ Chargées au besoin par l’agent, ou appelées avec `/` dans le chat.
 | --- | --- |
 | `vue-dsfr-composants` | Props, événements, slots, types et exemples des composants VueDsfr |
 | `vue-dsfr-projet` | Installation, configuration, icônes, thèmes, migrations, recettes |
+| `vue-dsfr-mesure-audience` | Mesure d’audience Eulerian : questions à se poser, domaine de collecte, consentement, contrôle |
 | `dsfr-composants` | HTML, variantes, API JavaScript et accessibilité des composants DSFR |
 | `dsfr-fondamentaux` | Grille, espacements, couleurs, typographie, icônes |
 | `dsfr-formulaires-pages` | Modèles de formulaires, connexion, inscription, pages d’erreur |
@@ -33,6 +34,8 @@ Deux jeux de règles, `DSFR` et `VueDsfr`, que le chat charge quand la tâche s�
 ## Versions documentées
 
 DSFR 1.14.4 et VueDsfr 9.4.1. VueDsfr 9.4.1 demande `@gouvfr/dsfr` `~1.14.4` : la documentation suit cette version plutôt que la dernière du DSFR.
+
+La skill `vue-dsfr-mesure-audience` décrit un plugin absent de VueDsfr 9.4.1, qui sera disponible dans une version suivante. Elle vérifie sa présence avant toute installation.
 
 ## Développement
 

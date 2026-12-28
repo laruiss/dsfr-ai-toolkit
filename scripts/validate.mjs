@@ -24,6 +24,8 @@ const components = new Set(readdirSync(join(root, types), { recursive: true })
   .map(path => basename(path))
   .filter(name => name.endsWith('.vue.d.ts'))
   .map(name => name.replace('.vue.d.ts', '')))
+// Exports publics qui ne sont pas des composants. Ceux de `/analytics` sont absents de VueDsfr 9.4.1.
+const otherNames = new Set(['vueDsfrComponentResolver', 'dsfrAnalyticsKey', 'DsfrAnalyticsEnvironment'])
 check(classes.size > 500 && variables.size > 100 && components.size > 80, 'Sources DSFR ou VueDsfr illisibles')
 
 for (const [point, paths] of Object.entries(files)) {
@@ -49,7 +51,7 @@ for (const [point, paths] of Object.entries(files)) {
       check(variables.has(variable), `${path} : variable inconnue ${variable}`)
     }
     for (const [, component] of text.matchAll(/\b(E?[Dd]sfr[A-Z]\w+)\b(?!Props)/g)) {
-      check(components.has(component.replace(/Props$/, '')) || component === 'vueDsfrComponentResolver', `${path} : composant inconnu ${component}`)
+      check(components.has(component.replace(/Props$/, '')) || otherNames.has(component), `${path} : composant inconnu ${component}`)
     }
   }
 }
