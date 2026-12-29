@@ -11,13 +11,7 @@ Avancez dans cet ordre : vérifier le projet, poser les questions, installer, co
 
 ## 1. Vérifier le projet
 
-- **Le plugin est-il dans la version installée ?** Il est absent de VueDsfr 9.4.1 et des versions précédentes. Cherchez `"./analytics"` dans les `exports` de `node_modules/@gouvminint/vue-dsfr/package.json`. S’il manque, regardez la version publiée :
-
-  ```bash
-  npm view @gouvminint/vue-dsfr version exports --json
-  ```
-
-  Si elle le contient, proposez la mise à jour (skill `vue-dsfr-projet`). Sinon, dites que le plugin n’est pas encore publié et arrêtez-vous là : ne recopiez pas son code dans le projet.
+- **La version installée contient-elle le plugin ?** Il faut VueDsfr 9.5.0 ou plus récent. Lisez la version dans `node_modules/@gouvminint/vue-dsfr/package.json`. Si elle est plus ancienne, proposez la mise à jour (skill `vue-dsfr-projet`) et attendez l’accord de l’utilisateur. Ne recopiez pas le code du plugin dans le projet.
 - **Une mesure existe-t-elle déjà ?** Cherchez `eulerian`, `EA_push`, `window.dsfr`, `matomo`, `gtag`, `tarteaucitron`. Deux installations d’Eulerian compteraient les visites en double : retirez l’extrait de code Eulerian ou le JavaScript du DSFR déjà présent, avec l’accord de l’utilisateur.
 - **Comment le projet est-il configuré ?** Relevez Vite ou Nuxt, les fichiers `.env*`, la configuration lue à l’exécution, les environnements déployés, la politique CSP, le bandeau de consentement et les `meta.title` des routes.
 
@@ -169,36 +163,42 @@ if (!mesureAcceptee) {
 }
 ```
 
-Quand le visiteur change d’avis, attendez `enable()` ou `disable()`, puis rechargez la page. Le rechargement est nécessaire dans les deux sens : après un refus, le DSFR continue sinon ses envois au script déjà chargé.
+Quand le visiteur change d’avis, appelez `enable()` ou `disable()`. Un refus prend effet tout de suite. Un accord demande un rechargement si Eulerian n’a pas été chargé, ce que `ready` indique :
 
 ```ts
 async function choisirMesure (accepte: boolean) {
-  await (accepte ? mesure?.enable() : mesure?.disable())
-  window.location.reload()
+  if (!mesure) {
+    return
+  }
+  if (!accepte) {
+    await mesure.disable()
+    return
+  }
+  await mesure.enable()
+  if (!await mesure.ready) {
+    window.location.reload()
+  }
 }
 ```
 
+Sans rechargement, les envois reprennent à la page vue suivante. N’appelez `choisirMesure` que sur une action du visiteur, jamais au chargement : si un bloqueur empêche Eulerian de se charger, la page se rechargerait en boucle.
+
 ## 6. Recherche, tunnel et clics
 
-`setSearch`, `setFunnel` et `setUser` **n’envoient rien** : les données partent avec la page vue suivante, et restent ensuite sur toutes les pages jusqu’à ce qu’on les change.
+`setSearch`, `setFunnel` et `setUser` préparent les données **sans les envoyer**. Elles partent avec la collecte suivante : `collect()` ou, à défaut, la prochaine page vue. La recherche et le tunnel ne sont envoyés qu’une fois ; les informations sur l’utilisateur restent jointes à toutes les collectes.
 
-- **La navigation suit** (page de résultats, étape avec sa propre route) : renseignez les données juste avant `router.push()`.
-- **Le chemin ne change pas** (résultats sur la même page) : `collect()` seul est ignoré, car la page a déjà été comptée. Redéfinissez d’abord son chemin. Cela ajoute une page vue : prévenez l’utilisateur.
-- **Videz les données** en quittant la page, pour ne pas les rattacher aux suivantes.
+- **La navigation suit** (page de résultats, étape avec sa propre route) : renseignez les données juste avant `router.push()`, sans `collect()`.
+- **Le chemin ne change pas** (résultats sur la même page) : appelez `collect()`. Si la page a déjà été comptée, cela ajoute une page vue pour le même chemin : prévenez l’utilisateur.
+- **Une fois par événement** : une recherche validée ou une étape franchie, jamais à chaque frappe.
+- **N’attendez pas `collect()`** avant de répondre au visiteur : dans un onglet masqué, l’envoi attend que l’onglet soit affiché.
 
 ```ts
 const mesure = useMesureAudience()
-const route = useRoute()
 
-async function mesurerRecherche (terms: string, results: number) {
-  await mesure?.setSearch({ terms, results })
-  await mesure?.setPage({ path: route.path })
-  await mesure?.collect()
+function mesurerRecherche (terms: string, results: number) {
+  mesure?.setSearch({ terms, results })
+  mesure?.collect()
 }
-
-onBeforeRouteLeave(() => {
-  mesure?.setSearch({ terms: undefined, results: undefined })
-})
 ```
 
 Les termes d’une recherche peuvent contenir des données personnelles (nom, numéro) : au besoin, n’envoyez que le nombre de résultats.
@@ -214,7 +214,7 @@ Les ouvertures d’accordéons, de modales, d’onglets et de menus ne sont pas 
 1. Sans domaine, l’application démarre et aucune requête ne part vers Eulerian.
 2. Avec le domaine, définissez `window.dsfr = { verbose: true }` avant l’installation, ou ajoutez `?verbose=true` à l’adresse en production. Filtrez la console sur `analytics` : un `analytics collector` par page.
 3. Dans l’onglet Réseau, le script vient de `https://<domaine>/…`. Une adresse contenant `https//` ou `//` en double signale une variable mal remplie.
-4. Avec consentement, aucune requête ne part avant l’accord ni après un refus et un rechargement.
+4. Avec consentement, aucune requête ne part avant l’accord ni après un refus. Fiez-vous à l’onglet Réseau : après un refus, la console affiche encore des messages `analytics`, alors que rien n’est transmis.
 5. Les pages vues apparaissent dans l’interface Eulerian. Seul l’utilisateur peut le vérifier.
 
 | Symptôme | Cause probable |

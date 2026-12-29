@@ -24,7 +24,7 @@ const components = new Set(readdirSync(join(root, types), { recursive: true })
   .map(path => basename(path))
   .filter(name => name.endsWith('.vue.d.ts'))
   .map(name => name.replace('.vue.d.ts', '')))
-// Exports publics qui ne sont pas des composants. Ceux de `/analytics` sont absents de VueDsfr 9.4.1.
+// Exports publics qui ne sont pas des composants. Ceux de `/analytics` existent depuis VueDsfr 9.5.0.
 const otherNames = new Set(['vueDsfrComponentResolver', 'dsfrAnalyticsKey', 'DsfrAnalyticsEnvironment'])
 check(classes.size > 500 && variables.size > 100 && components.size > 80, 'Sources DSFR ou VueDsfr illisibles')
 
