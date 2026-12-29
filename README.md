@@ -33,7 +33,7 @@ Deux jeux de règles, `DSFR` et `VueDsfr`, que le chat charge quand la tâche s�
 
 ## Versions documentées
 
-DSFR 1.14.4 et VueDsfr 9.4.1. VueDsfr 9.4.1 demande `@gouvfr/dsfr` `~1.14.4` : la documentation suit cette version plutôt que la dernière du DSFR.
+DSFR 1.14.4 et VueDsfr 9.5.0. VueDsfr 9.5.0 demande `@gouvfr/dsfr` `~1.14.4` : la documentation suit cette version plutôt que la dernière du DSFR.
 
 La skill `vue-dsfr-mesure-audience` décrit un plugin apparu avec VueDsfr 9.5.0. Elle vérifie la version installée avant de l’ajouter.
 

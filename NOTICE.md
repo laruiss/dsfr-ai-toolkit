@@ -11,7 +11,7 @@ Les dossiers `skills/*/references` contiennent des extraits nettoyés de deux do
 ## VueDsfr
 
 - Dossiers : `vue-dsfr-composants`, `vue-dsfr-projet`
-- Source : <https://github.com/dnum-mi/vue-dsfr>, version 9.4.1
+- Source : <https://github.com/dnum-mi/vue-dsfr>, version 9.5.0
 - Licence : MIT
 
 Le contenu de ce dépôt est placé sous licence MIT License, à l'exception de la fonte Marianne.

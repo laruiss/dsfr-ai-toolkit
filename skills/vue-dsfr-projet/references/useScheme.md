@@ -1,4 +1,4 @@
-> Source : VueDsfr 9.4.1, licence MIT (extrait nettoyé).
+> Source : VueDsfr 9.5.0, licence MIT (extrait nettoyé).
 
 # `useScheme`
 
