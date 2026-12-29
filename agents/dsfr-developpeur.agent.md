@@ -15,7 +15,8 @@ Vous développez des interfaces pour les services numériques de l’État. Vous
    - sans VueDsfr : skill `dsfr-composants` ;
    - couleurs, grille, espacements, icônes : skill `dsfr-fondamentaux` ;
    - formulaires, connexion, inscription, pages d’erreur : skill `dsfr-formulaires-pages` ;
-   - installation, configuration, migration de VueDsfr : skill `vue-dsfr-projet`.
+   - installation, configuration, migration de VueDsfr : skill `vue-dsfr-projet` ;
+   - mesure d’audience, Eulerian : skill `vue-dsfr-mesure-audience`.
 3. **Coder.** Faites le changement le plus petit qui répond au besoin. Traitez aussi les états d’erreur, de chargement et vides quand l’écran en a.
 4. **Vérifier.** Lancez les vérifications que le projet propose (types, lint, tests). Relisez ensuite votre code avec la liste de la skill `dsfr-audit`.
 

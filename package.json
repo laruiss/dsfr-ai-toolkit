@@ -67,6 +67,9 @@
       },
       {
         "path": "./skills/vue-dsfr-projet/SKILL.md"
+      },
+      {
+        "path": "./skills/vue-dsfr-mesure-audience/SKILL.md"
       }
     ]
   },
@@ -77,7 +80,7 @@
   },
   "devDependencies": {
     "@gouvfr/dsfr": "1.14.4",
-    "@gouvminint/vue-dsfr": "9.4.1",
+    "@gouvminint/vue-dsfr": "9.5.0",
     "@vscode/vsce": "^4.1.1",
     "yaml": "^2.8.0"
   }

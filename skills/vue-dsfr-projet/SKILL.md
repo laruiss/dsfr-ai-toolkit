@@ -14,6 +14,7 @@ description: Installer, configurer et mettre à jour VueDsfr dans un projet Vue 
 | Thème clair et sombre | [useScheme](./references/useScheme.md) |
 | Notifications temporaires | [recette-toaster](./references/recette-toaster.md) |
 | Suggestions depuis une API | [recette-autocompletion](./references/recette-autocompletion.md) et [useAutocompleteSearch](./references/useAutocompleteSearch.md) |
+| Mesure d’audience (Eulerian) | Skill `vue-dsfr-mesure-audience` |
 | Bouton dans l’en-tête | [recette-bouton-dans-header](./references/recette-bouton-dans-header.md) |
 
 ## Nouveau projet

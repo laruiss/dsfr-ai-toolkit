@@ -10,7 +10,7 @@ Ces règles ne valent que si `@gouvminint/vue-dsfr` est dans le `package.json` d
 - Utilisez le composant `Dsfr*` quand il existe, plutôt que son balisage HTML `fr-*`.
 - Ne devinez ni prop, ni événement, ni slot : lisez la fiche du composant dans la skill `vue-dsfr-composants`, ou ses types dans `node_modules/@gouvminint/vue-dsfr/types`.
 - Avant d’ajouter un import, regardez si le projet importe automatiquement les composants (`vueDsfrComponentResolver` dans la configuration Vite). Si oui, n’importez rien. Sinon, importez depuis `@gouvminint/vue-dsfr`, jamais depuis un sous-dossier.
-- N’importez que le CSS du DSFR, pas son JavaScript : les comportements sont gérés par les composants Vue.
+- N’importez que le CSS du DSFR, pas son JavaScript : les comportements sont gérés par les composants Vue. Pour la mesure d’audience (Eulerian), suivez la skill `vue-dsfr-mesure-audience` : son plugin charge lui-même ce qu’il faut.
 - N’installez pas une version de `@gouvfr/dsfr` hors de la plage demandée par VueDsfr.
 - `DsfrButton` rend un `<button>` natif : dans un formulaire, ajoutez `type="button"` s’il ne doit pas soumettre.
 - `DsfrInput` et `DsfrInputGroup` masquent visuellement leur libellé par défaut : ajoutez `label-visible`.
