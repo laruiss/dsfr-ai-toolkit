@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/laruiss/dsfr-ai-toolkit/compare/v0.2.0...v0.3.0) (2026-12-29)
+
+
+### Nouveautés
+
+* ✨ ajoute la skill de mesure d’audience VueDsfr ([0c8dea6](https://github.com/laruiss/dsfr-ai-toolkit/commit/0c8dea6b5cd0310c1658b9bfeeb636538ae25771))
+* ✨ ajoute la skill de mesure d’audience VueDsfr ([6c5983c](https://github.com/laruiss/dsfr-ai-toolkit/commit/6c5983cafcc2e06034c2fcb0565a019598c0d610))
+
 ## [0.2.0](https://github.com/laruiss/dsfr-ai-toolkit/compare/v0.1.0...v0.2.0) (2026-12-25)
 
 
