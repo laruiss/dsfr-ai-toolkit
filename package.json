@@ -76,6 +76,7 @@
   "scripts": {
     "generate": "node scripts/generate-references.mjs",
     "validate": "node scripts/validate.mjs",
+    "test": "node --test",
     "package": "npm run validate && vsce package --no-dependencies"
   },
   "devDependencies": {

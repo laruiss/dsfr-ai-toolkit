@@ -53,3 +53,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Publier sur le Marketplace
         run: npx vsce publish --oidc --packagePath extension.vsix
+
+  # Job séparé : un échec de Discord n’affecte pas la publication, et se relance seul.
+  notify-discord:
+    needs: [release-please, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Annoncer la release sur Discord
+        run: |
+          gh release view "$TAG" --json name,tagName,url,body > "$RUNNER_TEMP/release.json"
+          node scripts/notify-discord-release.mjs < "$RUNNER_TEMP/release.json"
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_RELEASE_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASE_WEBHOOK_URL }}
