@@ -47,6 +47,7 @@ npm install
 | --- | --- |
 | `npm run generate` | Régénère `skills/*/references` depuis les sources officielles |
 | `npm run validate` | Vérifie les métadonnées, les liens, et que les classes, variables et composants cités existent |
+| `npm test` | Teste le script d’annonce des releases sur Discord |
 | `npm run package` | Valide puis crée le fichier `.vsix` |
 
 Pour essayer l’extension, ouvrez le dossier dans VS Code et appuyez sur `F5`.
@@ -64,6 +65,8 @@ Ne modifiez pas les dossiers `references` à la main : ils sont écrasés par la
 Les commits suivent les [Commits conventionnels](https://www.conventionalcommits.org/fr/v1.0.0/). À chaque `feat` ou `fix` poussé sur `main`, release-please ouvre ou met à jour une PR de version, avec le numéro et le journal des modifications. Fusionner cette PR crée la release GitHub et publie l’extension sur le Marketplace.
 
 Ne changez pas `version` dans `package.json` à la main. Si la publication échoue, relancez le job `publish` en échec.
+
+Une fois l’extension publiée, le job `notify-discord` annonce la release sur Discord. Il lit l’URL du webhook dans le secret `DISCORD_RELEASE_WEBHOOK_URL`. S’il échoue, il se relance seul, sans republier l’extension.
 
 ## Licence
 
